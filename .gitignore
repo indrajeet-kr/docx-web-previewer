@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.DS_Store
+.env
+.env.*
+*.log
+.cursor/
+docs/Cursor_Prompt_Phased.md
+docs/COMMITS.md
+docs/FINAL_SPEC.md

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-test-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Enterprise security gate: fail on high/critical vulns
+      - name: npm audit (high+)
+        run: npm run audit
+
+      # Additional scanner (OSV) - fails on findings by default
+      - name: OSV Scan
+        uses: google/osv-scanner-action@v1
+        with:
+          scan-args: '-r .'
